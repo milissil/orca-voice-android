@@ -1,0 +1,20 @@
+apply plugin: 'com.android.library'
+
+group = 'expo.modules.orcavoicechat'
+version = '0.0.1'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+useDefaultAndroidSdkVersions()
+
+android {
+  namespace 'expo.modules.orcavoicechat'
+}
+
+dependencies {
+  // React Native already ships OkHttp3; reuse it for Edge-TTS WebSocket transport with custom headers.
+  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
